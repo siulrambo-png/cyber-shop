@@ -1,65 +1,63 @@
-import Image from "next/image";
+import { ProductCard } from "@/components/ProductCard";
+import { productRepository } from "@/lib/products";
+import { isStripeConfigured } from "@/lib/stripe";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const products = await productRepository.list();
+  const stripeReady = isStripeConfigured();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
+    <div className="mx-auto max-w-7xl px-6 pt-16 pb-24">
+      <section className="relative mb-16">
+        <div className="absolute -inset-x-12 -top-24 h-72 bg-cyan-500/10 blur-3xl rounded-full pointer-events-none" />
+        <p className="font-mono text-xs tracking-[0.4em] text-cyan-400/80 mb-4">
+          {"// INCOMING TRANSMISSION"}
+        </p>
+        <h1 className="text-4xl md:text-6xl font-semibold tracking-tight max-w-3xl text-glow-cyan">
+          Tomorrow&apos;s hardware,{" "}
+          <span className="text-cyan-300 neon-text">delivered today.</span>
+        </h1>
+        <p className="mt-6 max-w-2xl text-cyan-100/70 leading-relaxed">
+          A hand-curated marketplace of cyber-grade gear. Powered by Next.js 15,
+          styled with a Glassmorphism + neon protocol, and wired to Stripe
+          Checkout in test mode for safe end-to-end commerce.
+        </p>
+        {!stripeReady && (
+          <div className="mt-6 inline-flex items-center gap-3 rounded-lg border border-amber-400/40 bg-amber-400/5 px-4 py-2 text-xs font-mono text-amber-200">
+            <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+            Stripe keys not detected — set STRIPE_SECRET_KEY to enable
+            checkout.
+          </div>
+        )}
+      </section>
+
+      <section>
+        <header className="mb-6 flex items-baseline justify-between">
+          <h2 className="font-mono text-sm tracking-[0.4em] text-cyan-300/90 uppercase">
+            Catalog · {products.length.toString().padStart(2, "0")} items
+          </h2>
+          <span className="font-mono text-[11px] tracking-[0.3em] text-cyan-200/40 uppercase hidden sm:block">
+            Stripe Test Mode
+          </span>
+        </header>
+        {products.length === 0 ? (
+          <p className="rounded-xl glass neon-border px-6 py-10 text-center text-cyan-100/70">
+            No products yet. Open{" "}
+            <a className="underline text-cyan-300" href="/admin">
+              /admin
             </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+            to add your first item.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 }

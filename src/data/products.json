@@ -1,0 +1,62 @@
+[
+  {
+    "id": "neuro-visor-x1",
+    "name": "NeuroVisor X1",
+    "description": "AR neural headset with 8K dual-OLED, haptic feedback, and direct-to-cortex audio.",
+    "price": 129900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=900&q=80",
+    "tag": "AR/VR",
+    "stock": 12
+  },
+  {
+    "id": "quantum-deck-9",
+    "name": "Quantum Deck 9",
+    "description": "Portable quantum coprocessor for on-the-go cryptographic acceleration. 9-qubit array.",
+    "price": 249900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80",
+    "tag": "Compute",
+    "stock": 5
+  },
+  {
+    "id": "holo-keyboard",
+    "name": "HoloKey Pro",
+    "description": "Projection holographic keyboard with adaptive RGB and gesture macros.",
+    "price": 19900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80",
+    "tag": "Input",
+    "stock": 40
+  },
+  {
+    "id": "plasma-drive-2tb",
+    "name": "PlasmaDrive 2TB",
+    "description": "PCIe 5 NVMe with active plasma cooling. Sustained 14 GB/s reads.",
+    "price": 34900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=900&q=80",
+    "tag": "Storage",
+    "stock": 22
+  },
+  {
+    "id": "synthwave-dac",
+    "name": "Synthwave DAC",
+    "description": "Reference-grade hi-res DAC with tube hybrid stage and cyber-violet ambient lighting.",
+    "price": 89900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=80",
+    "tag": "Audio",
+    "stock": 8
+  },
+  {
+    "id": "drone-strix-7",
+    "name": "Strix-7 Drone",
+    "description": "Autonomous quadcopter with 12K cinema sensor, AI subject tracking, and 60-min flight time.",
+    "price": 159900,
+    "currency": "usd",
+    "image": "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=900&q=80",
+    "tag": "Aerial",
+    "stock": 15
+  }
+]

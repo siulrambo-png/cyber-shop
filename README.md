@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CyberShop
 
-## Getting Started
+A futuristic, "Cyber-Tech / Glassmorphism" e-commerce starter built with **Next.js 15**, **Tailwind CSS v4**, and **Stripe Checkout (Test Mode)**.
 
-First, run the development server:
+- Dark mode with neon cyan + electric green accents
+- Glass cards with glowing borders, scanline overlays, and animated grid background
+- Catalog backed by a local JSON file via a swappable `ProductRepository` interface
+- Stripe Checkout via `/api/checkout`
+- `/admin` panel to add and remove products
+- Ready to deploy on Netlify with the official `@netlify/plugin-nextjs`
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local      # add your Stripe test keys
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable                              | Required | Where                          | Notes                                                                 |
+| ------------------------------------- | -------- | ------------------------------ | --------------------------------------------------------------------- |
+| `STRIPE_SECRET_KEY`                   | yes      | server                         | `sk_test_...` from https://dashboard.stripe.com/test/apikeys          |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`  | optional | client                         | Useful if you later add Stripe Elements                               |
+| `NEXT_PUBLIC_SITE_URL`                | optional | server                         | Override for Stripe success/cancel URLs (Netlify auto-provides `URL`) |
 
-## Learn More
+## Project layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+  app/
+    page.tsx                # catalog
+    admin/page.tsx          # /admin panel
+    success/page.tsx        # Stripe success redirect
+    cancel/page.tsx         # Stripe cancel redirect
+    api/
+      checkout/route.ts     # POST -> creates a Stripe Checkout session
+      products/route.ts     # GET, POST products
+      products/[id]/route.ts # DELETE / GET a single product
+  components/
+    ProductCard.tsx
+  data/
+    products.json           # seed catalog
+  lib/
+    products.ts             # ProductRepository + JSON-backed implementation
+    stripe.ts               # lazy Stripe client
+    site.ts                 # canonical URL resolver
+    types.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Swapping JSON for a database
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Every consumer imports `productRepository` from `src/lib/products.ts`. To move
+to a real database, implement the `ProductRepository` interface against your
+DB of choice and export that instance instead:
 
-## Deploy on Vercel
+```ts
+class PostgresProductRepository implements ProductRepository { /* ... */ }
+export const productRepository: ProductRepository = new PostgresProductRepository();
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No other file needs to change.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying to Netlify
+
+1. Push this repo to GitHub.
+2. In Netlify, "Add new site → Import from Git" and pick the repo.
+3. Build command: `npm run build` · Publish directory: `.next` (already set in `netlify.toml`).
+4. Set environment variables in **Site settings → Environment variables**:
+   - `STRIPE_SECRET_KEY`
+   - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`
+5. Deploy. The `@netlify/plugin-nextjs` plugin handles SSR and API routes.
+
+> **Heads up:** the JSON-file persistence is read-only on Netlify's serverless
+> functions, so admin mutations are kept in memory until the function instance
+> recycles. Plug in a database (per the section above) for durable storage.
