@@ -114,39 +114,31 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-16">
-      <div className="flex items-end justify-between flex-wrap gap-4 mb-10">
-        <div>
-          <p className="font-mono text-xs tracking-[0.4em] text-cyan-400/80 mb-3">
-            {"// CONTROL PANEL"}
-          </p>
-          <h1 className="text-3xl md:text-5xl font-semibold text-glow-cyan">
-            Admin · Inventory
-          </h1>
-        </div>
-        <span className="font-mono text-xs tracking-[0.3em] text-cyan-200/60 uppercase">
+    <div className="container-bg py-16">
+      <div className="text-center">
+        <h1 className="section-title">Admin · Inventory</h1>
+        <span className="accent-underline accent-underline-center" />
+        <p className="mt-4 text-white/70">
           {products.length.toString().padStart(2, "0")} items online
-        </span>
+        </p>
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 items-start">
-        <section className="rounded-2xl glass neon-border p-6">
-          <h2 className="font-mono text-sm tracking-[0.3em] text-cyan-300 uppercase mb-5">
-            Add Product
-          </h2>
+      <div className="mt-12 grid lg:grid-cols-[1fr_1.4fr] gap-8 items-start">
+        <section className="surface-card p-6">
+          <h2 className="text-lg font-semibold text-white mb-5">Add Product</h2>
           <form onSubmit={handleSubmit} className="grid gap-4">
             <Field label="Name">
               <input
-                className="input-neon"
+                className="input-bg"
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="NeonBlade Pro"
+                placeholder="Product name"
                 required
               />
             </Field>
             <Field label="Tag">
               <input
-                className="input-neon"
+                className="input-bg"
                 value={form.tag}
                 onChange={(e) => setForm({ ...form, tag: e.target.value })}
                 placeholder="Compute, Audio, Aerial…"
@@ -155,7 +147,7 @@ export default function AdminPage() {
             </Field>
             <Field label="Description">
               <textarea
-                className="input-neon min-h-[96px]"
+                className="input-bg min-h-[96px]"
                 value={form.description}
                 onChange={(e) =>
                   setForm({ ...form, description: e.target.value })
@@ -166,7 +158,7 @@ export default function AdminPage() {
             </Field>
             <Field label="Image URL">
               <input
-                className="input-neon"
+                className="input-bg"
                 type="url"
                 value={form.image}
                 onChange={(e) => setForm({ ...form, image: e.target.value })}
@@ -177,7 +169,7 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 gap-4">
               <Field label="Price (USD)">
                 <input
-                  className="input-neon"
+                  className="input-bg"
                   type="number"
                   step="0.01"
                   min="0.5"
@@ -191,7 +183,7 @@ export default function AdminPage() {
               </Field>
               <Field label="Stock">
                 <input
-                  className="input-neon"
+                  className="input-bg"
                   type="number"
                   min="0"
                   step="1"
@@ -202,18 +194,18 @@ export default function AdminPage() {
               </Field>
             </div>
             {error && (
-              <p className="text-xs font-mono text-rose-300 border border-rose-400/40 bg-rose-500/10 rounded px-3 py-2">
+              <p className="text-xs text-rose-300 border border-rose-400/40 bg-rose-500/10 rounded px-3 py-2">
                 {error}
               </p>
             )}
             {info && !error && (
-              <p className="text-xs font-mono text-emerald-300 border border-emerald-400/40 bg-emerald-500/10 rounded px-3 py-2">
+              <p className="text-xs text-emerald-300 border border-emerald-400/40 bg-emerald-500/10 rounded px-3 py-2">
                 {info}
               </p>
             )}
             <button
               type="submit"
-              className="btn-neon btn-neon-green disabled:opacity-50"
+              className="btn-bg disabled:opacity-50"
               disabled={submitting}
             >
               {submitting ? "Uploading…" : "Add to catalog"}
@@ -221,38 +213,36 @@ export default function AdminPage() {
           </form>
         </section>
 
-        <section className="rounded-2xl glass neon-border p-6">
-          <h2 className="font-mono text-sm tracking-[0.3em] text-cyan-300 uppercase mb-5">
-            Inventory
-          </h2>
+        <section className="surface-card p-6">
+          <h2 className="text-lg font-semibold text-white mb-5">Inventory</h2>
           {loading ? (
-            <p className="text-cyan-100/60 font-mono text-sm">Loading…</p>
+            <p className="text-white/60 text-sm">Loading…</p>
           ) : products.length === 0 ? (
-            <p className="text-cyan-100/60 font-mono text-sm">
+            <p className="text-white/60 text-sm">
               No products yet — add one on the left.
             </p>
           ) : (
-            <ul className="divide-y divide-cyan-400/10">
+            <ul className="divide-y divide-white/10">
               {products.map((product) => (
                 <li
                   key={product.id}
                   className="flex items-center gap-4 py-3 first:pt-0"
                 >
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-cyan-50 truncate">
+                    <p className="font-medium text-white truncate">
                       {product.name}
                     </p>
-                    <p className="font-mono text-[11px] tracking-wider text-cyan-200/50 truncate">
+                    <p className="text-[11px] text-white/50 truncate">
                       {product.id} · {product.tag} · stock {product.stock}
                     </p>
                   </div>
-                  <span className="font-mono text-cyan-300 text-sm whitespace-nowrap">
+                  <span className="text-white text-sm whitespace-nowrap">
                     {formatPrice(product.price, product.currency)}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleDelete(product.id)}
-                    className="btn-neon btn-danger"
+                    className="btn-bg btn-bg-danger text-xs py-1.5 px-3"
                   >
                     Remove
                   </button>
@@ -275,9 +265,7 @@ function Field({
 }) {
   return (
     <label className="grid gap-1.5">
-      <span className="font-mono text-[11px] tracking-[0.25em] text-cyan-300/80 uppercase">
-        {label}
-      </span>
+      <span className="text-xs text-white/70 font-medium">{label}</span>
       {children}
     </label>
   );
